@@ -33,7 +33,7 @@ export function speakWord(word, onStart, onEnd) {
 }
 
 if (typeof window !== "undefined" && window.speechSynthesis) {
-  window.speechSynthesis.onvoiceschanged = () => { voicesLoaded = true; };
+  window.speechSynthesis.onvoiceschanged = () => {};
   getVoices();
 }
 
