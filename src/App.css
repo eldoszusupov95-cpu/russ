@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Montserrat:wght@400;600;700;800&display=swap');
+:root {
+  --bg: #0f0f1a; --bg2: #16162a; --bg3: #1e1e35;
+  --card: #1a1a2e; --card2: #22223b;
+  --accent: #7c3aed; --accent2: #a855f7; --accent3: #c084fc;
+  --gold: #fbbf24; --green: #10b981; --red: #ef4444; --blue: #3b82f6;
+  --text: #f0f0ff; --text2: #a0a0c0; --text3: #6060a0;
+  --nav-h: 70px; --radius: 18px; --shadow: 0 8px 32px rgba(124,58,237,0.18);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Nunito', sans-serif; overflow-x: hidden; min-height: 100vh; }
+.app-root { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; background: var(--bg); }
+.app-content { min-height: calc(100vh - var(--nav-h)); padding-bottom: calc(var(--nav-h) + 12px); overflow-y: auto; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: var(--radius); border: none; cursor: pointer; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px; transition: all 0.18s; }
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; box-shadow: 0 4px 16px rgba(124,58,237,0.35); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,58,237,0.45); }
+.btn-ghost { background: var(--bg3); color: var(--text2); border: 1px solid rgba(255,255,255,0.07); }
+.card { background: var(--card); border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.06); transition: all 0.2s; }
+.card:hover { border-color: rgba(124,58,237,0.3); transform: translateY(-2px); }
+.back-btn { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; color: var(--accent3); font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; padding: 8px 0; transition: all 0.15s; }
+.back-btn:hover { color: var(--text); }
+.speak-btn { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; transition: all 0.18s; box-shadow: 0 4px 12px rgba(124,58,237,0.4); flex-shrink: 0; }
+.speak-btn:hover { transform: scale(1.1); }
+.speak-btn.speaking { animation: pulse-speak 0.8s ease-in-out infinite; background: linear-gradient(135deg, #10b981, #059669); }
+@keyframes pulse-speak { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; background: rgba(124,58,237,0.2); color: var(--accent3); border: 1px solid rgba(124,58,237,0.3); }
+.input-field { width: 100%; background: var(--bg3); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 18px; color: var(--text); font-family: 'Nunito', sans-serif; font-size: 15px; outline: none; transition: border-color 0.2s; }
+.input-field:focus { border-color: var(--accent); }
+.input-field::placeholder { color: var(--text3); }
+.progress-bar { height: 6px; background: var(--bg3); border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 10px; transition: width 0.4s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fadeUp 0.35s ease forwards; }
+@keyframes dot { 0%,80%,100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+.loading-dots span { display: inline-block; width: 8px; height: 8px; background: var(--accent3); border-radius: 50%; margin: 0 3px; animation: dot 1.2s infinite; }
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
